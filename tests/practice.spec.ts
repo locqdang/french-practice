@@ -53,14 +53,15 @@ test('TEF reading renders the document, hides keys, then shows grounded results 
  }finally{await new Promise<void>(resolve=>server.close(()=>resolve()));await store.db.dropDatabase();await store.client.close();}
 });
 
-test('search finds a reading subquestion, opens the exact drill and restores results',async({page},info)=>{
+test('search finds spoken words and reading questions, opens the exact drill and restores results',async({page},info)=>{
  const store=await openStore(uri,`french_practice_test_${randomUUID().slice(0,8)}`);
  const server=createServer();
  const errors:string[]=[];
  page.on('pageerror',e=>errors.push(e.message));
  try{
   const pack=parseFile(JSON.parse(readFileSync('content/starter-reading.fr.json','utf8')));
-  await store.importDrills(pack);
+  const [listening]=parseFile(JSON.parse(readFileSync('content/starter-listening.fr.json','utf8')));
+  await store.importDrills([...pack,listening]);
   server.listen(0,'127.0.0.1');await once(server,'listening');
   const origin=`http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   server.on('request',createApp(store,{origin,username:'learner',password:await passwordHash(password)}));
@@ -74,6 +75,9 @@ test('search finds a reading subquestion, opens the exact drill and restores res
   await expect(page.getByRole('search').getByRole('button',{name:'Rechercher'})).toBeDisabled();
   await keywords.fill('motinexistant');await keywords.press('Enter');
   await expect(page.getByRole('status')).toContainText('Aucun exercice trouvé');
+  await keywords.fill('banquette');await keywords.press('Enter');
+  await expect(page.getByRole('button',{name:/Un message à propos d’un téléphone/})).toBeVisible();
+  await expect(page.getByText(/banquette du bus/i)).toHaveCount(0);
   await keywords.fill('COLIS travaux livreur');
   const response=page.waitForResponse(r=>r.url().includes('/api/drills/search?')&&r.status()===200);
   if(info.project.name.startsWith('Touch'))await page.getByRole('search').getByRole('button',{name:'Rechercher'}).tap();

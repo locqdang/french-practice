@@ -16,7 +16,7 @@ test('search matches public passages and all choices without exposing private ma
  for(const q of ['bibliotheque','cafe']){
   assert.deepEqual(results(q),[{id:listening.id,label:'Associer une conversation à une image',type:'listening',prompt:'Un message à propos d’un téléphone',questions:['Où Karim a-t-il laissé son téléphone ?']}]);
  }
- assert.deepEqual(results('banquette'),[]);
+ assert.deepEqual(results('banquette'),[{id:listening.id,label:'Associer une conversation à une image',type:'listening',prompt:'Un message à propos d’un téléphone',questions:[]}]);
  assert.deepEqual(results('hypothèse'),[]);
 });
 const drills = parseFile(JSON.parse(readFileSync('content/starter-drills.fr.json','utf8')));

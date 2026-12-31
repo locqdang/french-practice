@@ -14,10 +14,11 @@ export function searchDrills(content:StoredDrill[],terms:string[],requestedPage:
  if(terms.length) for(const {_id,hidden,drill} of content){
   if(hidden)continue;
   const topic=label(drill.skill);
-  // Only search pre-attempt text: private feedback must not affect whether a drill matches.
+  // Search the stimulus, not grading feedback. Transcripts are match-only; previews stay prompt-only.
   const fields=[drill.prompt,drill.context??'',topic];
   if(drill.type==='conjugation')fields.push(drill.infinitive,drill.tense);
   if(drill.type==='reading')fields.push(drill.document);
+  if(drill.type==='listening')fields.push(drill.transcript);
   const questions=isChoiceDrill(drill)?drill.questions.map(q=>({
    prompt:q.prompt,words:[q.prompt,...q.choices.map(choice=>choice.label)].flatMap(words),
   })):[];

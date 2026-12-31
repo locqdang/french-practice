@@ -20,8 +20,8 @@ As a signed-in learner, I can search across drill formats and open the matching 
 
 ## Requirements
 
-- **FR-001**: Match the full question as presented to the learner: prompt, context, topic, conjugation cues, reading passage, subquestions, and all multiple-choice labels including image descriptions. Match keywords across these fields, ignoring case, accents and punctuation differences.
-- **FR-002**: Search requires sign-in. Hidden exercises, answer keys, typed solutions, explanations, hints, and hidden listening transcripts are excluded from matching and previews. Treat every displayed answer option the same regardless of correctness.
+- **FR-001**: Match the full question as presented to the learner: prompt, context, topic, conjugation cues, reading passage, spoken listening excerpt, subquestions, and all multiple-choice labels including image descriptions. Match keywords across these fields, ignoring case, accents and punctuation differences.
+- **FR-002**: Search requires sign-in. Hidden exercises, answer keys, typed solutions, explanations, and hints are excluded from matching and previews. Treat every displayed answer option the same regardless of correctness. Use listening transcripts only to match spoken words; never include transcript text or snippets in search responses.
 - **FR-003**: Results show the format, topic and prompt preview; long lists are paged. Search is independent of the home practice-format selector.
 - **FR-004**: Use the normal practice and correction flow for a selected drill, then return to the same search.
 
