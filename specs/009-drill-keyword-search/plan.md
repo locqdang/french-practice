@@ -8,7 +8,7 @@ Use the existing Node 24, Express, Vue, TypeScript, and MongoDB stack. Add an au
 
 ## Design
 
-- `src/search.ts`: normalize and match only allowlisted fields, paginate, and map to public previews.
+- `src/search.ts`: normalize and match all learner-visible question fields, including reading passages and choice labels. Paginate and preserve the prompt-only preview contract. Do not index hidden listening transcripts or grading fields.
 - `src/app.ts` and `src/contracts.ts`: bounded query validation and response contract. Use the current content store; never read attempt history during search.
 - `web/App.vue` and `web/formats.css`: French search view and single-drill practice return. Preserve search state during navigation, clear it on sign-out.
 - Generic existing server errors only; do not log search keywords or drill contents.

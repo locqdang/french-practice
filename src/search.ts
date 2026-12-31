@@ -17,7 +17,10 @@ export function searchDrills(content:StoredDrill[],terms:string[],requestedPage:
   // Only search pre-attempt text: private feedback must not affect whether a drill matches.
   const fields=[drill.prompt,drill.context??'',topic];
   if(drill.type==='conjugation')fields.push(drill.infinitive,drill.tense);
-  const questions=isChoiceDrill(drill)?drill.questions.map(q=>({prompt:q.prompt,words:words(q.prompt)})):[];
+  if(drill.type==='reading')fields.push(drill.document);
+  const questions=isChoiceDrill(drill)?drill.questions.map(q=>({
+   prompt:q.prompt,words:[q.prompt,...q.choices.map(choice=>choice.label)].flatMap(words),
+  })):[];
   const searchable=[...fields.flatMap(words),...questions.flatMap(q=>q.words)];
   if(!terms.every(term=>searchable.some(word=>match(word,term))))continue;
   results.push({id:_id,label:topic,type:formatOf(drill),prompt:drill.prompt,

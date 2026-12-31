@@ -74,7 +74,7 @@ test('search finds a reading subquestion, opens the exact drill and restores res
   await expect(page.getByRole('search').getByRole('button',{name:'Rechercher'})).toBeDisabled();
   await keywords.fill('motinexistant');await keywords.press('Enter');
   await expect(page.getByRole('status')).toContainText('Aucun exercice trouvé');
-  await keywords.fill('RESIDENTS livreur');
+  await keywords.fill('COLIS travaux livreur');
   const response=page.waitForResponse(r=>r.url().includes('/api/drills/search?')&&r.status()===200);
   if(info.project.name.startsWith('Touch'))await page.getByRole('search').getByRole('button',{name:'Rechercher'}).tap();
   else await keywords.press('Enter');
@@ -92,7 +92,7 @@ test('search finds a reading subquestion, opens the exact drill and restores res
   await page.getByRole('button',{name:'Valider les réponses'}).click();
   await expect(page.getByRole('status')).toContainText('1 / 1');
   await page.getByRole('button',{name:'Retour aux résultats'}).click();
-  await expect(keywords).toHaveValue('RESIDENTS livreur');
+  await expect(keywords).toHaveValue('COLIS travaux livreur');
   await expect(result).toBeVisible();
   expect(await store.attempts.countDocuments({drillId:pack[0].id,completedAt:{$exists:true}})).toBe(1);
   await result.click();

@@ -3,6 +3,22 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import { parseFile, targetOf, fixMatches, corrected, transition, schedule, progress, needsSpot, publicListening } from '../src/domain.ts';
 import type { StoredAttempt, StoredDrill } from '../src/domain.ts';
+import {searchDrills,searchTerms} from '../src/search.ts';
+
+test('search matches public passages and all choices without exposing private material',()=>{
+ const [reading]=parseFile(JSON.parse(readFileSync('content/starter-reading.fr.json','utf8')));
+ const [listening]=parseFile(JSON.parse(readFileSync('content/starter-listening.fr.json','utf8')));
+ const content=[reading,listening].map(drill=>({_id:drill.id,revision:1,drill,hidden:false}));
+ const results=(q:string)=>searchDrills(content,searchTerms(q),1).items;
+ assert.deepEqual(results('travaux').map(x=>x.id),[reading.id]);
+ assert.deepEqual(results('cour').map(x=>x.id),[reading.id]);
+ assert.deepEqual(results('COLIS travaux livreur'),[{id:reading.id,label:'Documents de la vie quotidienne',type:'reading',prompt:'Avis aux résidents',questions:['Que doit faire un livreur qui arrive lundi à 10 h ?']}]);
+ for(const q of ['bibliotheque','cafe']){
+  assert.deepEqual(results(q),[{id:listening.id,label:'Associer une conversation à une image',type:'listening',prompt:'Un message à propos d’un téléphone',questions:['Où Karim a-t-il laissé son téléphone ?']}]);
+ }
+ assert.deepEqual(results('banquette'),[]);
+ assert.deepEqual(results('hypothèse'),[]);
+});
 const drills = parseFile(JSON.parse(readFileSync('content/starter-drills.fr.json','utf8')));
 const at = new Date('2026-12-09T17:00:00Z');
 test('reading starter covers five families and validates a grounded single answer per question',()=>{

@@ -16,11 +16,12 @@ As a signed-in learner, I can search across drill formats and open the matching 
 2. Given several keywords, in any order, all must be present in the exercise's searchable content. Apostrophe and hyphen variants do not change the match.
 3. Given no matching exercise, show a French empty-state message. Blank searches do not list the library. Paged results remain reachable without changing the query.
 4. Given a result, opening it starts the exact drill (the complete exercise for multi-question packs). Skipping or completing it returns to the search results. Searching by itself does not affect progress.
+5. Given keywords found only in the reading passage or a multiple-choice option, return the exercise without showing the passage, options, or correction in search results.
 
 ## Requirements
 
-- **FR-001**: Match prompt, context, topic, and where present constituent questions and conjugation cues, ignoring case, accents and punctuation differences.
-- **FR-002**: Search requires sign-in. Hidden exercises, answers, explanations, hints, and listening transcripts are excluded from search and previews.
+- **FR-001**: Match the full question as presented to the learner: prompt, context, topic, conjugation cues, reading passage, subquestions, and all multiple-choice labels including image descriptions. Match keywords across these fields, ignoring case, accents and punctuation differences.
+- **FR-002**: Search requires sign-in. Hidden exercises, answer keys, typed solutions, explanations, hints, and hidden listening transcripts are excluded from matching and previews. Treat every displayed answer option the same regardless of correctness.
 - **FR-003**: Results show the format, topic and prompt preview; long lists are paged. Search is independent of the home practice-format selector.
 - **FR-004**: Use the normal practice and correction flow for a selected drill, then return to the same search.
 
