@@ -1,0 +1,115 @@
+{
+  "formatVersion": 1,
+  "language": "fr",
+  "type": "conjugation",
+  "drills": [
+    {
+      "type": "conjugation",
+      "id": "conjugation-prendre-01",
+      "skill": "prendre-present-je",
+      "prompt": "Je ___ le métro chaque matin.",
+      "infinitive": "prendre",
+      "tense": "Présent de l’indicatif",
+      "acceptedReplacements": [
+        "prends"
+      ],
+      "fixHint": "La forme avec « je » a la même terminaison qu’avec « tu ».",
+      "explanation": "Au présent : « je prends », « tu prends », « il prend ».",
+      "source": {
+        "note": "grammar.md",
+        "reference": "Present tense -re verbs (s11)",
+        "basis": "adapted-correction"
+      }
+    },
+    {
+      "type": "conjugation",
+      "id": "conjugation-pouvoir-01",
+      "skill": "subjunctive-after-pour-que",
+      "prompt": "Note mes erreurs pour qu’on ___ les revoir demain.",
+      "infinitive": "pouvoir",
+      "tense": "Subjonctif présent",
+      "acceptedReplacements": [
+        "puisse"
+      ],
+      "fixHint": "« Pour que » appelle le subjonctif. Le sujet est « on ».",
+      "explanation": "On écrit « pour qu’on puisse » : « puisse » est la forme du subjonctif avec « on ».",
+      "source": {
+        "note": "erreurs-a-revoir.md",
+        "reference": "pour qu’on puisse faire",
+        "basis": "adapted-correction"
+      }
+    },
+    {
+      "type": "conjugation",
+      "id": "conjugation-habiter-01",
+      "skill": "hypothetical-si-imparfait",
+      "prompt": "Si j’___ près de ma sœur, je la verrais plus souvent.",
+      "infinitive": "habiter",
+      "tense": "Imparfait de l’indicatif",
+      "acceptedReplacements": [
+        "habitais"
+      ],
+      "fixHint": "Prends le radical de « nous habitons » et ajoute la terminaison de « je » à l’imparfait.",
+      "explanation": "Pour cette hypothèse : « si j’habitais », puis « je la verrais » au conditionnel.",
+      "source": {
+        "note": "grammar.md",
+        "reference": "Si + imparfait → conditionnel présent (s23)",
+        "basis": "lesson-variation"
+      }
+    },
+    {
+      "type": "conjugation",
+      "id": "conjugation-regarder-01",
+      "skill": "hypothetical-si-imparfait",
+      "prompt": "Si j’avais plus de temps, je ___ plus de films en français.",
+      "infinitive": "regarder",
+      "tense": "Conditionnel présent",
+      "acceptedReplacements": [
+        "regarderais"
+      ],
+      "fixHint": "Garde l’infinitif de « regarder » et ajoute la terminaison de « je » à l’imparfait.",
+      "explanation": "« Regarderais » combine le radical du futur « regarder- » et la terminaison « -ais ».",
+      "source": {
+        "note": "grammar.md",
+        "reference": "Si + imparfait → conditionnel présent (s23)",
+        "basis": "lesson-variation"
+      }
+    },
+    {
+      "type": "conjugation",
+      "id": "conjugation-manger-01",
+      "skill": "passe-compose-auxiliary-avoir-nous",
+      "prompt": "Nous ___ avant de partir.",
+      "infinitive": "manger",
+      "tense": "Passé composé",
+      "acceptedReplacements": [
+        "avons mangé"
+      ],
+      "fixHint": "Il faut deux mots : l’auxiliaire « avoir » avec « nous », puis le participe passé.",
+      "explanation": "Avec « nous », on écrit « avons ». Le participe passé est « mangé ».",
+      "source": {
+        "note": "progress.md",
+        "reference": "Session 8: nous ont mangé",
+        "basis": "adapted-correction"
+      }
+    },
+    {
+      "type": "conjugation",
+      "id": "conjugation-partir-01",
+      "skill": "passe-compose-etre-agreement",
+      "prompt": "Marc et moi, nous ___ tôt ce matin.",
+      "infinitive": "partir",
+      "tense": "Passé composé",
+      "acceptedReplacements": [
+        "sommes partis"
+      ],
+      "fixHint": "Utilise « être » avec « nous ». Ici, le groupe comprend Marc : le participe est au masculin pluriel.",
+      "explanation": "« Partir » se conjugue ici avec « être ». « Partis » s’accorde avec « Marc et moi ».",
+      "source": {
+        "note": "grammar.md",
+        "reference": "Past participle agreement with subject (être): s17",
+        "basis": "adapted-correction"
+      }
+    }
+  ]
+}

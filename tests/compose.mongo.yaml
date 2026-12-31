@@ -1,0 +1,16 @@
+# Disposable integration fixture; do not use for normal deployments.
+services:
+  app:
+    restart: "no"
+  mongo:
+    image: mongo:latest
+    ports:
+      - "127.0.0.1::27017"
+    tmpfs:
+      - /data/db
+      - /data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ping:1}).ok"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

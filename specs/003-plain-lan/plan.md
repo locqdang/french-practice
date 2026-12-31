@@ -1,0 +1,3 @@
+# Implementation plan
+
+Keep base Compose loopback for explicit test/proxy use. Add an auto-loaded local Compose override for the selected LAN IP and server `APP_LAN_ORIGIN`. Validate the exact HTTP origin and restrict opt-in origins to RFC 1918 IPv4. Preserve exact origin CSRF checks and protocol-appropriate cookies. Generate UUIDv4 through secure random bytes on browsers where `crypto.randomUUID` is missing, without reverting to Math.random. Use integration tests for alternate and rejected origins, and E2E tests with the UUID API absent. Verify Docker and Mongo read-only, then ship the authorized app recreation without importing new content.

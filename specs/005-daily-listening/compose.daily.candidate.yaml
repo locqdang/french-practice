@@ -1,0 +1,9 @@
+services:
+  app:
+    volumes:
+      - type: bind
+        source: ./listening-media
+        target: /app/listening-media
+        read_only: true
+        bind:
+          create_host_path: false

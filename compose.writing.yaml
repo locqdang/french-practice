@@ -1,0 +1,30 @@
+services:
+  app:
+    environment:
+      FRENCH_WRITING_SOCKET: /run/writing/grader.sock
+    volumes:
+      - writing-socket:/run/writing:ro
+  writing-grader:
+    build:
+      context: .
+      dockerfile: Dockerfile.writing
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 80
+    mem_limit: 512m
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+    volumes:
+      - writing-socket:/run/writing
+      - writing-codex-home:/home/node/.codex
+    labels:
+      logging: "loki"
+      app: "french-practice"
+      service: "writing-grader"
+      environment: "${FRENCH_PRACTICE_ENVIRONMENT:-production}"
+volumes:
+  writing-socket:
+  writing-codex-home:

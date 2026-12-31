@@ -1,0 +1,7 @@
+# TEF reading rollout
+
+Use the four-file Compose stack listed in the project README. Tag the currently running app image for rollback. Rebuild/recreate only `app` (`up -d --build --no-deps --wait app`); the reading format has no changes to the Codex `writing-grader`. Preserve listening and grader mounts. The new app image ships `content/starter-reading.fr.json` but does not auto-import it.
+
+Once the candidate is healthy, run `docker exec french-practice-app-1 node --env-file=/run/french-practice/runtime.env src/manage.ts import content/starter-reading.fr.json`. Read back exact IDs, complete payloads and hidden flags and verify all five topic queues. If rerunning after manual edits, use insert-only upserts so a deployment never reverts those edits. Verify protected prompt/grade, daily audio, and the writing topic route. Ensure any temporary diagnostic session and exact synthetic attempt are deleted. The new schema is required before importing; if rolling back to a build without the reading format, remove only exact newly inserted reading records (prefer retaining a backup), or use a schema-compatible rollback image. Do not remove real learner attempts.
+
+Candidate tests: `npm test`, `npm run build`, changed-file ESLint, and `npm run test:integration` / `npm run test:e2e` with disposable `TEST_MONGODB_URI`. Imported twice against disposable MongoDB and verified ten documents, fourteen questions, five queues of two, and zero attempts on import. A browser answer is scored once per document; evidence and answer keys are server-only until submission.

@@ -1,0 +1,437 @@
+{
+  "formatVersion": 1,
+  "language": "fr",
+  "type": "reading",
+  "drills": [
+    {
+      "id": "tef-reading-entree",
+      "type": "reading",
+      "skill": "reading-everyday",
+      "family": "everyday",
+      "prompt": "Avis aux résidents",
+      "document": "En raison de travaux, l’entrée principale sera fermée lundi jusqu’à midi. Les résidents pourront entrer par la cour.\n\nLes livreurs devront attendre la réouverture de l’entrée principale.",
+      "questions": [
+        {
+          "prompt": "Que doit faire un livreur qui arrive lundi à 10 h ?",
+          "choices": [
+            {
+              "label": "Entrer par la cour."
+            },
+            {
+              "label": "Attendre la réouverture de l’entrée principale."
+            },
+            {
+              "label": "Demander à un résident de venir chercher le colis."
+            },
+            {
+              "label": "Revenir le lendemain."
+            }
+          ],
+          "correct": 1,
+          "evidence": "Les livreurs devront attendre la réouverture de l’entrée principale.",
+          "explanation": "L’accès par la cour est réservé aux résidents. À 10 h, l’entrée principale est encore fermée."
+        }
+      ],
+      "source": {
+        "note": "Document et questions originaux pour l’entraînement",
+        "reference": "Format inspiré des exemples publics du TEF : compréhension écrite",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "id": "tef-reading-piscine",
+      "type": "reading",
+      "skill": "reading-everyday",
+      "family": "everyday",
+      "prompt": "Piscine du quartier : samedi",
+      "document": "Le bassin principal est fermé samedi matin pour une compétition. Le petit bassin reste ouvert aux familles de 9 h à 12 h. Les cours de natation du samedi matin sont reportés au dimanche à la même heure.",
+      "questions": [
+        {
+          "prompt": "Qu’est-ce qui est possible à 10 h samedi ?",
+          "choices": [
+            {
+              "label": "Suivre son cours de natation habituel."
+            },
+            {
+              "label": "Nager dans le bassin principal."
+            },
+            {
+              "label": "Venir en famille au petit bassin."
+            },
+            {
+              "label": "Assister à un cours de rattrapage."
+            }
+          ],
+          "correct": 2,
+          "evidence": "Le petit bassin reste ouvert aux familles de 9 h à 12 h.",
+          "explanation": "Les familles peuvent utiliser le petit bassin ; les cours, eux, auront lieu le lendemain."
+        }
+      ],
+      "source": {
+        "note": "Document et questions originaux pour l’entraînement",
+        "reference": "Format inspiré des exemples publics du TEF : compréhension écrite",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "id": "tef-reading-pret",
+      "type": "reading",
+      "skill": "reading-cloze",
+      "family": "cloze",
+      "prompt": "Un prêt à la bibliothèque",
+      "document": "Si tu as besoin de garder ce livre quelques jours de plus, tu peux ___ ton prêt en ligne, à condition que personne n’ait réservé le livre.",
+      "questions": [
+        {
+          "prompt": "Quel verbe complète le mieux le texte ?",
+          "choices": [
+            {
+              "label": "Réduire"
+            },
+            {
+              "label": "Déclarer"
+            },
+            {
+              "label": "Remplacer"
+            },
+            {
+              "label": "Prolonger"
+            }
+          ],
+          "correct": 3,
+          "evidence": "garder ce livre quelques jours de plus",
+          "explanation": "Prolonger un prêt, c’est augmenter sa durée."
+        }
+      ],
+      "source": {
+        "note": "Document et questions originaux pour l’entraînement",
+        "reference": "Format inspiré des exemples publics du TEF : compréhension écrite",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "id": "tef-reading-jardin",
+      "type": "reading",
+      "skill": "reading-cloze",
+      "family": "cloze",
+      "prompt": "Un jardin partagé",
+      "document": "Le jardin partagé ouvrira plus tard que prévu. ___ (1), une fuite a été détectée pendant les travaux. La date d’ouverture sera annoncée ___ (2) que les réparations seront terminées.",
+      "questions": [
+        {
+          "prompt": "Quel connecteur convient au blanc (1) ?",
+          "choices": [
+            {
+              "label": "En effet"
+            },
+            {
+              "label": "En revanche"
+            },
+            {
+              "label": "Par conséquent"
+            },
+            {
+              "label": "De même"
+            }
+          ],
+          "correct": 0,
+          "evidence": "une fuite a été détectée pendant les travaux",
+          "explanation": "La fuite explique le retard annoncé dans la phrase précédente. « En effet » introduit cette explication."
+        },
+        {
+          "prompt": "Quel mot convient au blanc (2) ?",
+          "choices": [
+            {
+              "label": "depuis"
+            },
+            {
+              "label": "dès"
+            },
+            {
+              "label": "afin"
+            },
+            {
+              "label": "avant"
+            }
+          ],
+          "correct": 1,
+          "evidence": "que les réparations seront terminées",
+          "explanation": "« Dès que » indique que l’annonce suivra la fin des réparations sans attendre. « Avant que » demanderait le subjonctif et changerait le sens."
+        }
+      ],
+      "source": {
+        "note": "Document et questions originaux pour l’entraînement",
+        "reference": "Format inspiré des exemples publics du TEF : compréhension écrite",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "id": "tef-reading-reparation",
+      "type": "reading",
+      "skill": "reading-scan",
+      "family": "scan",
+      "prompt": "Quatre ateliers de réparation",
+      "document": "Atelier A : mardi à 18 h. Vélos uniquement. Sans réservation.\nAtelier B : jeudi à 19 h. Vêtements uniquement. Sur inscription.\nAtelier C : samedi à 14 h. Petits appareils électriques. Sans réservation.\nAtelier D : samedi à 17 h. Vélos et vêtements. Sur inscription.",
+      "questions": [
+        {
+          "prompt": "Quel atelier peut aider Léa à réparer un vêtement samedi ?",
+          "choices": [
+            {
+              "label": "Atelier A"
+            },
+            {
+              "label": "Atelier B"
+            },
+            {
+              "label": "Atelier C"
+            },
+            {
+              "label": "Atelier D"
+            }
+          ],
+          "correct": 3,
+          "evidence": "Atelier D : samedi à 17 h. Vélos et vêtements.",
+          "explanation": "Il faut croiser le jour et le type d’objet. L’atelier B accepte les vêtements, mais il a lieu jeudi."
+        }
+      ],
+      "source": {
+        "note": "Document et questions originaux pour l’entraînement",
+        "reference": "Format inspiré des exemples publics du TEF : compréhension écrite",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "id": "tef-reading-trajet",
+      "type": "reading",
+      "skill": "reading-scan",
+      "family": "scan",
+      "prompt": "Horaires pour l’aéroport",
+      "document": "Bus A : départ 6 h 40, arrivée 7 h 30. Trajet direct.\nBus B : départ 7 h 05, arrivée 8 h 05. Un changement.\nBus C : départ 7 h 10, arrivée 7 h 55. Trajet direct.\nBus D : départ 7 h 20, arrivée 8 h 10. Trajet direct.",
+      "questions": [
+        {
+          "prompt": "Quel bus prendre si tu ne peux pas partir avant 7 h, dois arriver avant 8 h et veux éviter les changements ?",
+          "choices": [
+            {
+              "label": "Bus A"
+            },
+            {
+              "label": "Bus B"
+            },
+            {
+              "label": "Bus C"
+            },
+            {
+              "label": "Bus D"
+            }
+          ],
+          "correct": 2,
+          "evidence": "Bus C : départ 7 h 10, arrivée 7 h 55. Trajet direct.",
+          "explanation": "Le bus A part trop tôt ; les bus B et D arrivent après 8 h. Seul C respecte les trois conditions."
+        }
+      ],
+      "source": {
+        "note": "Document et questions originaux pour l’entraînement",
+        "reference": "Format inspiré des exemples publics du TEF : compréhension écrite",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "id": "tef-reading-teletravail",
+      "type": "reading",
+      "skill": "reading-professional",
+      "family": "professional",
+      "prompt": "Note interne : demande de télétravail",
+      "document": "Les demandes de télétravail pour le mois prochain doivent être envoyées au responsable d’équipe avant le 20. Le service des ressources humaines n’intervient qu’en cas de désaccord.\n\nPendant la semaine d’accueil des nouvelles recrues, la présence au bureau est obligatoire le mercredi, même si une demande a déjà été acceptée.",
+      "questions": [
+        {
+          "prompt": "À qui faut-il envoyer une demande ordinaire ?",
+          "choices": [
+            {
+              "label": "Au responsable d’équipe."
+            },
+            {
+              "label": "Au service des ressources humaines."
+            },
+            {
+              "label": "Aux nouvelles recrues."
+            },
+            {
+              "label": "À la personne chargée de l’accueil."
+            }
+          ],
+          "correct": 0,
+          "evidence": "doivent être envoyées au responsable d’équipe avant le 20",
+          "explanation": "Les ressources humaines ne sont pas le premier interlocuteur : elles interviennent seulement en cas de désaccord."
+        },
+        {
+          "prompt": "Que se passe-t-il pour une journée de télétravail déjà approuvée le mercredi de la semaine d’accueil ?",
+          "choices": [
+            {
+              "label": "Elle reste possible si la demande date d’avant le 20."
+            },
+            {
+              "label": "Elle doit être validée par les nouvelles recrues."
+            },
+            {
+              "label": "Elle est automatiquement déplacée au jeudi."
+            },
+            {
+              "label": "La personne doit venir au bureau ce mercredi-là."
+            }
+          ],
+          "correct": 3,
+          "evidence": "la présence au bureau est obligatoire le mercredi, même si une demande a déjà été acceptée",
+          "explanation": "L’obligation du mercredi s’applique aussi aux demandes déjà acceptées."
+        }
+      ],
+      "source": {
+        "note": "Document et questions originaux pour l’entraînement",
+        "reference": "Format inspiré des exemples publics du TEF : compréhension écrite",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "id": "tef-reading-residence",
+      "type": "reading",
+      "skill": "reading-professional",
+      "family": "professional",
+      "prompt": "Renouvellement du permis de stationnement",
+      "document": "Les permis de stationnement résidentiel expirent le 30 juin. Pour renouveler un permis, présentez une pièce d’identité et un justificatif de domicile au guichet de la mairie.\n\nSi vous avez déménagé depuis le dernier renouvellement, vous devez d’abord faire modifier votre adresse dans le dossier municipal. Le justificatif à lui seul ne suffit pas.",
+      "questions": [
+        {
+          "prompt": "Que doit faire une personne qui a déménagé avant de renouveler son permis ?",
+          "choices": [
+            {
+              "label": "Attendre la date d’expiration du permis."
+            },
+            {
+              "label": "Faire modifier son adresse dans le dossier municipal."
+            },
+            {
+              "label": "Envoyer uniquement son nouveau justificatif."
+            },
+            {
+              "label": "Déposer une demande au commissariat."
+            }
+          ],
+          "correct": 1,
+          "evidence": "vous devez d’abord faire modifier votre adresse dans le dossier municipal",
+          "explanation": "Le mot « d’abord » indique la démarche préalable. Le justificatif ne remplace pas la modification du dossier."
+        }
+      ],
+      "source": {
+        "note": "Document et questions originaux pour l’entraînement",
+        "reference": "Format inspiré des exemples publics du TEF : compréhension écrite",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "id": "tef-reading-bibliobus",
+      "type": "reading",
+      "skill": "reading-press",
+      "family": "press",
+      "prompt": "Le bibliobus change de parcours",
+      "document": "Depuis septembre, un bibliobus dessert trois villages de la région. Jusqu’ici, il stationnait surtout près des écoles. La bibliothèque a décidé d’ajouter des arrêts près des résidences pour aînés, à la demande de plusieurs lecteurs qui se déplaçaient difficilement.\n\nLe nouveau parcours n’entraîne pas la suppression des arrêts scolaires : deux passages y sont maintenus chaque mois. La directrice espère surtout toucher des habitants qui n’utilisaient pas encore le service.",
+      "questions": [
+        {
+          "prompt": "Pourquoi de nouveaux arrêts ont-ils été ajoutés ?",
+          "choices": [
+            {
+              "label": "Pour remplacer les arrêts près des écoles."
+            },
+            {
+              "label": "Pour diminuer les dépenses de la bibliothèque."
+            },
+            {
+              "label": "Pour rapprocher le service de lecteurs ayant du mal à se déplacer."
+            },
+            {
+              "label": "Pour permettre au bibliobus de desservir moins de villages."
+            }
+          ],
+          "correct": 2,
+          "evidence": "à la demande de plusieurs lecteurs qui se déplaçaient difficilement",
+          "explanation": "Les arrêts près des résidences répondent à un problème de déplacement."
+        },
+        {
+          "prompt": "Que dit l’article au sujet des écoles ?",
+          "choices": [
+            {
+              "label": "Le service y sera réservé aux enseignants."
+            },
+            {
+              "label": "Le bibliobus continuera de s’y arrêter."
+            },
+            {
+              "label": "Elles partageront leurs arrêts avec les résidences."
+            },
+            {
+              "label": "Les passages sont suspendus jusqu’au printemps."
+            }
+          ],
+          "correct": 1,
+          "evidence": "deux passages y sont maintenus chaque mois",
+          "explanation": "« Maintenus » signifie que les passages continuent, malgré l’ajout d’autres arrêts."
+        }
+      ],
+      "source": {
+        "note": "Document et questions originaux pour l’entraînement",
+        "reference": "Format inspiré des exemples publics du TEF : compréhension écrite",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "id": "tef-reading-consigne",
+      "type": "reading",
+      "skill": "reading-press",
+      "family": "press",
+      "prompt": "Des contenants à rapporter",
+      "document": "Depuis six mois, deux cafés d’une même rue proposent des gobelets réutilisables avec consigne. Le client verse une petite somme, récupérée s’il rend le gobelet dans l’un ou l’autre établissement.\n\nLe premier mois, les retours étaient rares. Les cafés ont alors placé une boîte de collecte près de chaque sortie. Depuis, le taux de retour a augmenté, sans que le montant de la consigne ait changé. Les commerçants hésitent toutefois à étendre l’expérience avant de connaître le coût du lavage sur une année complète.",
+      "questions": [
+        {
+          "prompt": "Quel changement a précédé l’augmentation des retours ?",
+          "choices": [
+            {
+              "label": "L’installation de boîtes de collecte."
+            },
+            {
+              "label": "La baisse du montant de la consigne."
+            },
+            {
+              "label": "L’obligation de rapporter le gobelet au café d’achat."
+            },
+            {
+              "label": "La fin du remboursement."
+            }
+          ],
+          "correct": 0,
+          "evidence": "Les cafés ont alors placé une boîte de collecte près de chaque sortie.",
+          "explanation": "Le retour a été facilité par les boîtes. L’article précise que la consigne n’a pas changé."
+        },
+        {
+          "prompt": "Qu’attendent les commerçants avant d’envisager une extension du programme ?",
+          "choices": [
+            {
+              "label": "L’accord de tous les clients."
+            },
+            {
+              "label": "La création d’un nouveau modèle de gobelet."
+            },
+            {
+              "label": "Le remboursement des premières consignes."
+            },
+            {
+              "label": "Une estimation du coût du lavage sur une année."
+            }
+          ],
+          "correct": 3,
+          "evidence": "avant de connaître le coût du lavage sur une année complète",
+          "explanation": "L’incertitude restante concerne le coût de l’entretien, et non le montant de la consigne."
+        }
+      ],
+      "source": {
+        "note": "Document et questions originaux pour l’entraînement",
+        "reference": "Format inspiré des exemples publics du TEF : compréhension écrite",
+        "basis": "direct-request"
+      }
+    }
+  ]
+}

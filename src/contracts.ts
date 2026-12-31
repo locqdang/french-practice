@@ -1,0 +1,15 @@
+export type DrillType = 'spot-and-correct'|'fill-blank'|'conjugation'|'listening'|'reading';
+export type Span = {start:number; end:number};
+export type Token = Span & {text:string};
+export type Stage = 'spot'|'fix'|'done';
+export type ListeningChoice = {label:string; image?:string};
+export type ListeningQuestion = {prompt:string; image?:string; choices:ListeningChoice[]};
+export type ListeningResult = {prompt:string; selected:number; correct:number; answer:string; explanation:string};
+export type ReadingResult = ListeningResult & {evidence:string};
+export type State = {stage:Stage; version:number; hint?:string; target?:Span; corrected?:string; explanation?:string; message?:string; transcript?:string; listeningResults?:ListeningResult[]; readingResults?:ReadingResult[]};
+export type Prompt = State & {id:string; prompt:string; context?:string; tokens:Token[]; type:DrillType; infinitive?:string; tense?:string; listening?:{audio:string; questions:ListeningQuestion[]}; reading?:{document:string;questions:ListeningQuestion[]}};
+export type QueueItem = {id:string; skill:string; label:string; type:DrillType; kind:'review'|'new'|'topic'};
+export type Topic = {skill:string; label:string; count:number};
+export type Summary = {skill:string;label:string; attempts:number;spotAttempts:number;spotFirst:number;fixFirst:number;independent:number;dueAt:string|null};
+export type Mistake = {skill:string;label:string;prompt:string;answer:string;corrected:string;explanation:string;at:string;spot:string|null;fix:string};
+export type Progress = {skills:Summary[];recent:Mistake[]};

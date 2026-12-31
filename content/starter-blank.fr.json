@@ -1,0 +1,109 @@
+{
+  "formatVersion": 1,
+  "language": "fr",
+  "type": "fill-blank",
+  "drills": [
+    {
+      "type": "fill-blank",
+      "id": "blank-resto-01",
+      "skill": "preposition-before-possessive",
+      "prompt": "On se retrouve ___ notre resto habituel.",
+      "context": "Complète avec la préposition de « se retrouver à un endroit ».",
+      "acceptedReplacements": [
+        "à"
+      ],
+      "fixHint": "Il faut une préposition sans article : « notre » est déjà devant le nom.",
+      "explanation": "On dit « à notre resto ». « Au » contient déjà l’article « le ».",
+      "source": {
+        "note": "erreurs-a-revoir.md",
+        "reference": "au notre resto → à notre resto",
+        "basis": "adapted-correction"
+      }
+    },
+    {
+      "type": "fill-blank",
+      "id": "blank-exercices-01",
+      "skill": "spelling-exercice",
+      "prompt": "En classe, je fais des ___ de grammaire.",
+      "context": "Écris le pluriel du nom « exercice ».",
+      "acceptedReplacements": [
+        "exercices"
+      ],
+      "fixHint": "Ce mot s’écrit avec un c juste avant le dernier e.",
+      "explanation": "On écrit « un exercice » et « des exercices ».",
+      "source": {
+        "note": "erreurs-a-revoir.md",
+        "reference": "des exercises → des exercices",
+        "basis": "adapted-correction"
+      }
+    },
+    {
+      "type": "fill-blank",
+      "id": "blank-elision-01",
+      "skill": "definite-article-elision",
+      "prompt": "On commence par ___ de conjugaison.",
+      "context": "Complète avec « exercice » et son article défini.",
+      "acceptedReplacements": [
+        "l’exercice"
+      ],
+      "fixHint": "L’article « le » s’élide devant le e de « exercice ».",
+      "explanation": "« Le » devient « l’ » devant une voyelle : « l’exercice ».",
+      "source": {
+        "note": "erreurs-a-revoir.md",
+        "reference": "le exercise → l’exercice",
+        "basis": "adapted-correction"
+      }
+    },
+    {
+      "type": "fill-blank",
+      "id": "blank-negation-01",
+      "skill": "negation-nulle-part",
+      "prompt": "Je ne trouve mes gants ___.",
+      "context": "Complète avec l’expression française qui veut dire « nowhere ».",
+      "acceptedReplacements": [
+        "nulle part"
+      ],
+      "fixHint": "L’expression cherchée signifie « à aucun endroit ».",
+      "explanation": "On emploie « ne … nulle part », sans ajouter « pas » dans cette phrase.",
+      "source": {
+        "note": "progress.md",
+        "reference": "Recurring trouble spots: nulle part",
+        "basis": "adapted-correction"
+      }
+    },
+    {
+      "type": "fill-blank",
+      "id": "blank-memes-01",
+      "skill": "meme-before-plural-noun",
+      "prompt": "Nous avons les ___ chaussures.",
+      "context": "Complète avec « même » en faisant l’accord.",
+      "acceptedReplacements": [
+        "mêmes"
+      ],
+      "fixHint": "« Chaussures » est au pluriel.",
+      "explanation": "Ici, « même » signifie « pareil » : « les mêmes chaussures ».",
+      "source": {
+        "note": "grammar.md",
+        "reference": "Même/mêmes agreement (s8)",
+        "basis": "lesson-variation"
+      }
+    },
+    {
+      "type": "fill-blank",
+      "id": "blank-ouvert-01",
+      "skill": "adjective-feminine-agreement",
+      "prompt": "La porte était encore ___ à minuit.",
+      "context": "Complète avec l’adjectif « ouvert » en faisant l’accord.",
+      "acceptedReplacements": [
+        "ouverte"
+      ],
+      "fixHint": "Le sujet « la porte » est féminin singulier.",
+      "explanation": "On accorde l’adjectif avec « la porte » : elle est « ouverte ».",
+      "source": {
+        "note": "grammar.md",
+        "reference": "Adjective agreement (s10)",
+        "basis": "adapted-correction"
+      }
+    }
+  ]
+}

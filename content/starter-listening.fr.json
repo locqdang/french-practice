@@ -1,0 +1,367 @@
+{
+  "formatVersion": 1,
+  "language": "fr",
+  "type": "listening",
+  "drills": [
+    {
+      "type": "listening",
+      "family": "images",
+      "id": "tef-images-01",
+      "skill": "listening-images",
+      "prompt": "Un message à propos d’un téléphone",
+      "audio": "tef-images-01.mp3",
+      "transcript": "Salut, c’est Karim. J’ai oublié mon téléphone.\n\nAu début, je pensais l’avoir laissé sur la banquette du bus, mais je me souviens de l’avoir utilisé après être descendu.\n\nJe l’ai posé à côté de ma tasse, le temps de payer, et je suis parti sans le reprendre.\n\nTu peux aller le chercher pour moi ?",
+      "questions": [
+        {
+          "prompt": "Où Karim a-t-il laissé son téléphone ?",
+          "choices": [
+            {
+              "label": "Dans un bus",
+              "image": "tef-images-01-1.png"
+            },
+            {
+              "label": "Dans une bibliothèque",
+              "image": "tef-images-01-2.png"
+            },
+            {
+              "label": "À la table d’un café",
+              "image": "tef-images-01-3.png"
+            },
+            {
+              "label": "Sur un banc dans un parc",
+              "image": "tef-images-01-4.png"
+            }
+          ],
+          "correct": 2,
+          "explanation": "Il dit l’avoir posé « à côté de ma tasse » au moment de payer. Le bus était sa première hypothèse."
+        }
+      ],
+      "source": {
+        "note": "Original practice excerpt and questions.",
+        "reference": "TEF Canada format practice, not an official question.",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "type": "listening",
+      "family": "announcement",
+      "id": "tef-announcement-01",
+      "skill": "listening-announcement",
+      "prompt": "Une annonce à la gare",
+      "audio": "tef-announcement-01.mp3",
+      "transcript": "Mesdames et messieurs, le train à destination de Kingston partira à l’heure prévue.\n\nEn raison de travaux, il ne partira pas de la voie trois. Nous vous invitons à vous rendre à la voie six en empruntant le passage souterrain.",
+      "questions": [
+        {
+          "prompt": "Pourquoi cette annonce est-elle faite ?",
+          "choices": [
+            {
+              "label": "Pour annoncer un retard"
+            },
+            {
+              "label": "Pour signaler un changement de voie"
+            },
+            {
+              "label": "Pour indiquer que le train est complet"
+            },
+            {
+              "label": "Pour annoncer la fermeture du passage souterrain"
+            }
+          ],
+          "correct": 1,
+          "explanation": "Le train part à l’heure, mais la voie six remplace la voie trois."
+        }
+      ],
+      "source": {
+        "note": "Original practice excerpt and questions.",
+        "reference": "TEF Canada format practice, not an official question.",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "type": "listening",
+      "family": "voicemail",
+      "id": "tef-voicemail-01",
+      "skill": "listening-voicemail",
+      "prompt": "Un message de la clinique",
+      "audio": "tef-voicemail-01.mp3",
+      "transcript": "Bonjour, ici la clinique du quartier. Je vous appelle au sujet de votre rendez-vous de mardi.\n\nLe médecin pourra bien vous recevoir à dix heures.\n\nPar contre, l’entrée principale sera fermée. Il faudra entrer par la porte qui donne sur le stationnement.\n\nIl n’est pas nécessaire de nous rappeler.",
+      "questions": [
+        {
+          "prompt": "Que doit faire la personne qui reçoit le message ?",
+          "choices": [
+            {
+              "label": "Confirmer son rendez-vous"
+            },
+            {
+              "label": "Venir plus tôt"
+            },
+            {
+              "label": "Attendre un autre appel"
+            },
+            {
+              "label": "Utiliser une autre entrée"
+            }
+          ],
+          "correct": 3,
+          "explanation": "Le rendez-vous ne change pas. Il faut entrer par la porte du stationnement."
+        }
+      ],
+      "source": {
+        "note": "Original practice excerpt and questions.",
+        "reference": "TEF Canada format practice, not an official question.",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "type": "listening",
+      "family": "street-opinions",
+      "id": "tef-street-opinions-01",
+      "skill": "listening-street-opinions",
+      "prompt": "Des avis sur les rues piétonnes",
+      "audio": "tef-street-opinions-01.mp3",
+      "transcript": "Faut-il fermer la rue principale aux voitures le dimanche ? Première personne.\n\nOui, absolument. On devrait même le faire tout le week-end.\n\nDeuxième personne.\n\nJe trouve l’idée intéressante, mais pas chaque semaine. Un dimanche par mois, ce serait un bon début.\n\nTroisième personne.\n\nNon, je ne suis pas d’accord. On a déjà du mal à circuler dans les rues voisines.",
+      "questions": [
+        {
+          "prompt": "Quelle est la position de la première personne ?",
+          "choices": [
+            {
+              "label": "Tout à fait favorable"
+            },
+            {
+              "label": "Favorable sous conditions"
+            },
+            {
+              "label": "Opposée"
+            },
+            {
+              "label": "Ne donne pas son avis"
+            }
+          ],
+          "correct": 0,
+          "explanation": "Elle voudrait même étendre la mesure à tout le week-end."
+        },
+        {
+          "prompt": "Quelle est la position de la deuxième personne ?",
+          "choices": [
+            {
+              "label": "Tout à fait favorable"
+            },
+            {
+              "label": "Favorable sous conditions"
+            },
+            {
+              "label": "Opposée"
+            },
+            {
+              "label": "Ne donne pas son avis"
+            }
+          ],
+          "correct": 1,
+          "explanation": "Elle soutient l’idée, mais seulement un dimanche par mois."
+        },
+        {
+          "prompt": "Quelle est la position de la troisième personne ?",
+          "choices": [
+            {
+              "label": "Tout à fait favorable"
+            },
+            {
+              "label": "Favorable sous conditions"
+            },
+            {
+              "label": "Opposée"
+            },
+            {
+              "label": "Ne donne pas son avis"
+            }
+          ],
+          "correct": 2,
+          "explanation": "Elle refuse la mesure et évoque la circulation dans les rues voisines."
+        }
+      ],
+      "source": {
+        "note": "Original practice excerpt and questions.",
+        "reference": "TEF Canada format practice, not an official question.",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "type": "listening",
+      "family": "radio-column",
+      "id": "tef-radio-column-01",
+      "skill": "listening-radio-column",
+      "prompt": "Une chronique de sciences",
+      "audio": "tef-radio-column-01.mp3",
+      "transcript": "On imaginait autrefois que, sous le bitume, toutes les racines se comportaient de la même façon.\n\nDes chercheurs ont pourtant constaté que certaines remontaient vers la surface quand le sol manquait d’air, tandis que d’autres descendaient jusqu’aux conduites.\n\nCe constat change la manière dont les villes choisissent les espèces à planter le long des trottoirs.",
+      "questions": [
+        {
+          "prompt": "Quel est le sujet de cette chronique ?",
+          "choices": [
+            {
+              "label": "Le choix des espèces d’arbres en ville"
+            },
+            {
+              "label": "La sécurité des conduites d’eau potable"
+            },
+            {
+              "label": "La fabrication du bitume"
+            },
+            {
+              "label": "Le coût des trottoirs"
+            }
+          ],
+          "correct": 0,
+          "explanation": "La chronique relie le comportement des racines au choix des espèces à planter."
+        }
+      ],
+      "source": {
+        "note": "Original practice excerpt and questions.",
+        "reference": "TEF Canada format practice, not an official question.",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "type": "listening",
+      "family": "interview",
+      "id": "tef-interview-01",
+      "skill": "listening-interview",
+      "prompt": "Un entretien sur les réparations",
+      "audio": "tef-interview-01.mp3",
+      "transcript": "Votre atelier propose d’apprendre à réparer ses appareils. Pourquoi ne pas simplement les réparer à la place des gens ?\n\nPour qu’ils n’aient pas à nous appeler la prochaine fois. Nous voulons aussi qu’ils sachent reconnaître une panne trop dangereuse à traiter eux-mêmes.\n\nVous fournissez donc les pièces gratuitement ?\n\nNon. Le conseil et les outils sont gratuits, mais les pièces de rechange restent à la charge des participants.",
+      "questions": [
+        {
+          "prompt": "Quel est l’objectif principal de l’atelier ?",
+          "choices": [
+            {
+              "label": "Vendre des appareils"
+            },
+            {
+              "label": "Former des réparateurs professionnels"
+            },
+            {
+              "label": "Rendre les participants plus autonomes"
+            },
+            {
+              "label": "Distribuer des pièces gratuitement"
+            }
+          ],
+          "correct": 2,
+          "explanation": "L’invitée veut que les participants puissent diagnostiquer et traiter certaines pannes seuls."
+        },
+        {
+          "prompt": "Qu’est-ce que les participants doivent payer ?",
+          "choices": [
+            {
+              "label": "Le conseil"
+            },
+            {
+              "label": "Les outils"
+            },
+            {
+              "label": "Le diagnostic"
+            },
+            {
+              "label": "Les pièces de rechange"
+            }
+          ],
+          "correct": 3,
+          "explanation": "La dernière phrase oppose les conseils et outils gratuits aux pièces payantes."
+        }
+      ],
+      "source": {
+        "note": "Original practice excerpt and questions.",
+        "reference": "TEF Canada format practice, not an official question.",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "type": "listening",
+      "family": "radio-feature",
+      "id": "tef-radio-feature-01",
+      "skill": "listening-radio-feature",
+      "prompt": "Un reportage sur les fortes chaleurs",
+      "audio": "tef-radio-feature-01.mp3",
+      "transcript": "Dans ce quartier, les températures nocturnes restent élevées, même lorsque les environs commencent à se rafraîchir. La ville a prolongé l’ouverture de deux bâtiments publics, mais sur place la mesure ne suffit pas toujours.\n\nQuand la bibliothèque ferme à neuf heures, mon logement est encore étouffant. Je peux y passer le début de soirée, pas le moment où j’en ai le plus besoin.\n\nUn groupe de voisins propose donc d’ouvrir un gymnase pendant la nuit. Ce n’est encore qu’un projet. Selon la ville, il reste à trouver du personnel pour l’accueil.",
+      "questions": [
+        {
+          "prompt": "Quelle limite de la mesure actuelle l’habitante souligne-t-elle ?",
+          "choices": [
+            {
+              "label": "La bibliothèque ferme trop tôt pour ses besoins"
+            },
+            {
+              "label": "Les bâtiments sont trop loin"
+            },
+            {
+              "label": "L’entrée est trop chère"
+            },
+            {
+              "label": "Les horaires ne changent que le matin"
+            }
+          ],
+          "correct": 0,
+          "explanation": "À la fermeture de la bibliothèque, le logement reste trop chaud."
+        },
+        {
+          "prompt": "Pourquoi le gymnase ne reste-t-il pas déjà ouvert la nuit ?",
+          "choices": [
+            {
+              "label": "Le conseil a refusé le projet"
+            },
+            {
+              "label": "Il manque du personnel d’accueil"
+            },
+            {
+              "label": "Le bâtiment est en rénovation"
+            },
+            {
+              "label": "Le groupe de voisins a retiré sa proposition"
+            }
+          ],
+          "correct": 1,
+          "explanation": "La dernière phrase indique qu’il reste à trouver du personnel."
+        }
+      ],
+      "source": {
+        "note": "Original practice excerpt and questions.",
+        "reference": "TEF Canada format practice, not an official question.",
+        "basis": "direct-request"
+      }
+    },
+    {
+      "type": "listening",
+      "family": "miscellaneous",
+      "id": "tef-miscellaneous-01",
+      "skill": "listening-miscellaneous",
+      "prompt": "Un avis culturel",
+      "audio": "tef-miscellaneous-01.mp3",
+      "transcript": "Sur le papier, ce documentaire promettait de montrer les coulisses du chantier ferroviaire. Or les séquences consacrées aux ouvriers sont rares.\n\nLe réalisateur préfère suivre les riverains, et c’est là que le film devient passionnant : on comprend comment le chantier a modifié leurs habitudes.\n\nSi vous cherchez une explication technique, passez votre chemin.",
+      "questions": [
+        {
+          "prompt": "À quel public le critique conseillerait-il surtout ce documentaire ?",
+          "choices": [
+            {
+              "label": "Aux personnes qui veulent savoir comment les rails sont posés"
+            },
+            {
+              "label": "Aux ingénieurs qui comparent des techniques de construction"
+            },
+            {
+              "label": "Aux personnes qui s’intéressent aux effets du chantier sur la vie du quartier"
+            },
+            {
+              "label": "Aux personnes qui veulent connaître les horaires des nouveaux trains"
+            }
+          ],
+          "correct": 2,
+          "explanation": "Le critique apprécie le film pour ce qu’il révèle de la vie des riverains, pas pour ses explications techniques."
+        }
+      ],
+      "source": {
+        "note": "Original practice excerpt and questions.",
+        "reference": "TEF Canada format practice, not an official question.",
+        "basis": "direct-request"
+      }
+    }
+  ]
+}

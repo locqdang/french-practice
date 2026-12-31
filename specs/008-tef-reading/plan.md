@@ -1,0 +1,3 @@
+# Plan
+
+Source: [CCI TEF reading examples](https://www.lefrancaisdesaffaires.fr/wp-content/uploads/2024/10/tef-exemples-epreuves-ce.pdf), p. 2 for five families. Author text-only documents from scratch. Define dedicated `reading` variant with literal four-choice questions, text document and verbatim evidence. Extend shared choice selection/attempt transitions and keep the existing listening JSON contract stable. Add `reading` to the App.vue format selector and reuse the mobile-accessible multiple-choice layout, including review mode. Use explicit import and MongoDB as sole runtime source. No new external calls, logs or credentials.

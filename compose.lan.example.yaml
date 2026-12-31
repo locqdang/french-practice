@@ -1,0 +1,7 @@
+# Local, explicit plaintext LAN opt-in for this installation. No public port forwarding.
+services:
+  app:
+    environment:
+      APP_LAN_ORIGIN: "http://${FRENCH_PRACTICE_LAN_IP:?Set FRENCH_PRACTICE_LAN_IP}:${FRENCH_PRACTICE_HOST_PORT:-4181}"
+    ports:
+      - "${FRENCH_PRACTICE_LAN_IP:?Set FRENCH_PRACTICE_LAN_IP}:${FRENCH_PRACTICE_HOST_PORT:-4181}:4181"

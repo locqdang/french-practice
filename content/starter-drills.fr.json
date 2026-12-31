@@ -1,0 +1,143 @@
+{
+  "formatVersion": 1,
+  "language": "fr",
+  "type": "spot-and-correct",
+  "drills": [
+    {
+      "id": "preposition-notre-01",
+      "skill": "preposition-before-possessive",
+      "prompt": "Personne n’est arrivé au notre resto.",
+      "errorSpan": "au",
+      "acceptedReplacements": ["à"],
+      "spotHint": "Regarde juste avant le possessif « notre ».",
+      "fixHint": "« Au » contient déjà un article. Garde seulement la préposition.",
+      "explanation": "« Au » = « à + le ». « Notre » est déjà le déterminant de « resto », donc on écrit « à notre resto ».",
+      "source": {"note": "erreurs-a-revoir.md", "reference": "au notre resto", "basis": "adapted-correction"}
+    },
+    {
+      "id": "subjunctive-purpose-01",
+      "skill": "subjunctive-after-pour-que",
+      "prompt": "Note mes erreurs pour qu’on peut les revoir demain.",
+      "errorSpan": "peut",
+      "acceptedReplacements": ["puisse"],
+      "spotHint": "Cherche le verbe dans la partie qui commence par « pour que ».",
+      "fixHint": "Mets « pouvoir » au subjonctif présent avec « on ».",
+      "explanation": "Après « pour que », on emploie le subjonctif : « pour qu’on puisse ».",
+      "source": {"note": "erreurs-a-revoir.md", "reference": "pour qu’on puisse faire", "basis": "adapted-correction"}
+    },
+    {
+      "id": "faire-spelling-01",
+      "skill": "spelling-faire",
+      "prompt": "On peut fair une pause maintenant.",
+      "errorSpan": "fair",
+      "acceptedReplacements": ["faire"],
+      "spotHint": "Regarde le mot qui suit « peut ».",
+      "fixHint": "Écris l’infinitif du verbe qu’on utilise dans « je fais une pause ».",
+      "explanation": "Après « peut », le deuxième verbe est à l’infinitif : « faire ». Il se termine par un e.",
+      "source": {"note": "erreurs-a-revoir.md", "reference": "fair → faire", "basis": "adapted-correction"}
+    },
+    {
+      "id": "exercice-spelling-01",
+      "skill": "spelling-exercice",
+      "prompt": "Je fais des exercises de français le soir.",
+      "errorSpan": "exercises",
+      "acceptedReplacements": ["exercices"],
+      "spotHint": "Vérifie l’orthographe du nom qui suit « des ».",
+      "fixHint": "En français, la lettre juste avant le dernier e n’est pas un s.",
+      "explanation": "On écrit « un exercice » et « des exercices ». Le c fait partie du mot, et le s final marque le pluriel.",
+      "source": {"note": "erreurs-a-revoir.md", "reference": "des exercises → des exercices", "basis": "adapted-correction"}
+    },
+    {
+      "id": "article-elision-01",
+      "skill": "definite-article-elision",
+      "prompt": "On corrige le exercice ensemble ?",
+      "errorSpan": "le",
+      "acceptedReplacements": ["l’"],
+      "joinNext": true,
+      "spotHint": "Vérifie l’article devant le nom.",
+      "fixHint": "Devant une voyelle, l’article perd son e et prend une apostrophe.",
+      "explanation": "On écrit « l’exercice », sans espace après l’apostrophe, parce qu’« exercice » commence par une voyelle.",
+      "source": {"note": "erreurs-a-revoir.md", "reference": "le exercise → l’exercice (élision seulement)", "basis": "adapted-correction"}
+    },
+    {
+      "id": "si-imparfait-01",
+      "skill": "hypothetical-si-imparfait",
+      "context": "Imagine que tu habites plus près de ta sœur.",
+      "prompt": "Si j’habiterais plus près de ma sœur, je la verrais plus souvent.",
+      "errorSpan": "habiterais",
+      "acceptedReplacements": ["habitais"],
+      "spotHint": "Vérifie le verbe qui exprime la condition, pas celui qui exprime le résultat.",
+      "fixHint": "Dans cette hypothèse, mets « habiter » à l’imparfait avec « je ».",
+      "explanation": "Pour cette hypothèse, on emploie « si + imparfait », puis le conditionnel présent pour le résultat : « j’habitais » et « je la verrais ».",
+      "source": {"note": "grammar.md", "reference": "Si + imparfait → conditionnel présent (s23)", "basis": "lesson-variation"}
+    },
+    {
+      "id": "imperative-pronoun-01",
+      "skill": "affirmative-imperative-pronoun",
+      "context": "Tu demandes à un ami de t’attendre.",
+      "prompt": "M’attends devant la gare !",
+      "errorSpan": "M’attends",
+      "acceptedReplacements": ["Attends-moi"],
+      "spotHint": "Regarde comment l’ordre commence.",
+      "fixHint": "À l’impératif affirmatif, place « moi » après « attends » avec un trait d’union.",
+      "explanation": "On dit « Tu m’attends » pour faire une déclaration, mais « Attends-moi » pour donner une consigne.",
+      "source": {"note": "grammar.md", "reference": "Imperative with pronouns (s6, s8)", "basis": "lesson-variation"}
+    },
+    {
+      "id": "negation-nulle-part-01",
+      "skill": "negation-nulle-part",
+      "context": "Tu veux dire que tu ne trouves tes clés à aucun endroit. Garde « nulle part ».",
+      "prompt": "Je ne trouve pas mes clés nulle part.",
+      "errorSpan": "pas",
+      "acceptedReplacements": [""],
+      "spotHint": "Vérifie les mots de négation qui accompagnent « trouve ».",
+      "fixHint": "« Nulle part » suffit avec « ne ». Supprime le mot en trop.",
+      "explanation": "Pour dire « nowhere », on écrit ici « Je ne trouve mes clés nulle part », sans « pas ».",
+      "source": {"note": "progress.md", "reference": "Recurring trouble spots: nulle part", "basis": "adapted-correction"}
+    },
+    {
+      "id": "meme-agreement-01",
+      "skill": "meme-before-plural-noun",
+      "prompt": "Nous portons les même chaussures.",
+      "errorSpan": "même",
+      "acceptedReplacements": ["mêmes"],
+      "spotHint": "Vérifie les mots du groupe « les … chaussures ».",
+      "fixHint": "Ici, « même » signifie « pareil » et s’accorde avec « chaussures ».",
+      "explanation": "Dans « les mêmes chaussures », « mêmes » est au pluriel comme le nom « chaussures ».",
+      "source": {"note": "grammar.md", "reference": "Même/mêmes agreement (s8)", "basis": "lesson-variation"}
+    },
+    {
+      "id": "prendre-present-01",
+      "skill": "prendre-present-je",
+      "prompt": "Je prend le métro chaque matin.",
+      "errorSpan": "prend",
+      "acceptedReplacements": ["prends"],
+      "spotHint": "Vérifie le verbe dont le sujet est « je ».",
+      "fixHint": "Au présent, la forme avec « je » se termine comme celle avec « tu ».",
+      "explanation": "Au présent : « je prends », « tu prends », « il prend ». Le s final ne s’entend pas.",
+      "source": {"note": "grammar.md", "reference": "Present tense -re verbs (s11)", "basis": "adapted-correction"}
+    },
+    {
+      "id": "adjective-feminine-01",
+      "skill": "adjective-feminine-agreement",
+      "prompt": "La boulangerie était encore ouvert à sept heures.",
+      "errorSpan": "ouvert",
+      "acceptedReplacements": ["ouverte"],
+      "spotHint": "Cherche le mot qui décrit l’état de la boulangerie.",
+      "fixHint": "« Boulangerie » est féminin singulier. Accorde l’adjectif.",
+      "explanation": "L’adjectif s’accorde avec le sujet « la boulangerie » : « elle était ouverte ».",
+      "source": {"note": "grammar.md", "reference": "Adjective agreement (s10)", "basis": "adapted-correction"}
+    },
+    {
+      "id": "avoir-auxiliary-nous-01",
+      "skill": "passe-compose-auxiliary-avoir-nous",
+      "prompt": "Nous ont mangé avant de partir.",
+      "errorSpan": "ont",
+      "acceptedReplacements": ["avons"],
+      "spotHint": "Au passé composé, vérifie le premier des deux mots du verbe.",
+      "fixHint": "Conjugue l’auxiliaire « avoir » au présent avec « nous ».",
+      "explanation": "« Ont » correspond à « ils » ou « elles ». Avec « nous », on écrit « nous avons mangé ».",
+      "source": {"note": "progress.md", "reference": "Session 8: nous ont mangé", "basis": "adapted-correction"}
+    }
+  ]
+}
