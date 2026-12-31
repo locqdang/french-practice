@@ -4,8 +4,8 @@ import {requestId} from './request-id.ts';
 import Writing from './Writing.vue';
 import type {WritingSubmission,WritingTopic} from '../src/writing.ts';
 import type {PublicMock,WritingHistory,WritingRecord} from '../src/writing-history.ts';
-import type {DrillType, Progress, Prompt, QueueItem, Span, State, Topic} from '../src/contracts.ts';
-type View='loading'|'login'|'home'|'topics'|'practice'|'progress'|'writing';
+import type {DrillSearchPage, DrillSearchResult, DrillType, Progress, Prompt, QueueItem, Span, State, Topic} from '../src/contracts.ts';
+type View='loading'|'login'|'home'|'topics'|'search'|'practice'|'progress'|'writing';
 const writing=ref<{available:boolean;topics:WritingTopic[]}>({available:false,topics:[]});
 const writingHistory=ref<WritingHistory>();
 const view=ref<View>('loading'), busy=ref(false), error=ref(''), signedIn=ref(false);
@@ -18,7 +18,9 @@ function query(skill?:string){
  if(format.value)params.set('type',format.value);
  return params.size?'?'+params.toString():'';
 }
-const queue=ref<QueueItem[]>([]), position=ref(0), prompt=ref<Prompt>(), stage=ref<State>();
+const searchText=ref(''), searchPage=ref<DrillSearchPage>(), searchInput=ref<HTMLInputElement>();
+const searchPractice=ref(false);
+const queue=ref<Pick<QueueItem,'id'|'label'>[]>([]), position=ref(0), prompt=ref<Prompt>(), stage=ref<State>();
 const stats=ref<Progress>({skills:[],recent:[]}), fix=ref(''), selection=ref<Span>(), anchor=ref<number>(), selectionEnd=ref<number>();
 const chosen=ref<number[]>([]);
 const reviewingQuestion=ref(false), exerciseHeading=ref<HTMLHeadingElement>();
@@ -34,7 +36,7 @@ async function request<T>(path:string,body?:object):Promise<T>{
  const res=await fetch('/api'+path,{...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),cache:'no-store'});
  const json=await res.json();
  if(!res.ok){
-  if(res.status===401&&signedIn.value){signedIn.value=false;view.value='login';clearExercise();writingHistory.value=undefined;}
+  if(res.status===401&&signedIn.value){signedIn.value=false;view.value='login';clearExercise();clearSearch();writingHistory.value=undefined;}
   throw new Error(json.error??'Une erreur est survenue.');
  }
  return json as T;
@@ -56,7 +58,27 @@ async function authenticate(){await work(async()=>{
  try {await request('/login',{username:username.value,password:password.value});signedIn.value=true;view.value='home';}
  finally{password.value='';}
 });}
-async function signOut(){await work(async()=>{await request('/logout',{});signedIn.value=false;clearExercise();writingHistory.value=undefined;view.value='login';});}
+async function signOut(){await work(async()=>{await request('/logout',{});signedIn.value=false;clearExercise();clearSearch();writingHistory.value=undefined;view.value='login';});}
+function clearSearch(){searchText.value='';searchPage.value=undefined;searchPractice.value=false;}
+async function showSearch(){
+ if(busy.value)return;
+ clearExercise();searchPractice.value=false;error.value='';view.value='search';
+ await nextTick();searchInput.value?.focus();
+}
+async function loadSearch(page:number){
+ const params=new URLSearchParams({q:searchText.value.trim(),page:String(page)});
+ searchPage.value=await request<DrillSearchPage>('/drills/search?'+params);
+}
+async function findDrills(page=1){
+ if(!searchText.value.trim())return;
+ await work(()=>loadSearch(page));
+}
+async function openSearchResult(result:DrillSearchResult){await work(async()=>{
+ const p=await request<Prompt>('/attempts',{drillId:result.id});
+ clearExercise();queue.value=[result];position.value=0;searchPractice.value=true;
+ prompt.value=p;stage.value=p;view.value='practice';
+ await nextTick();exerciseHeading.value?.focus();
+});}
 async function showTopics(){await work(async()=>{topics.value=(await request<{topics:Topic[]}>('/topics'+query())).topics;clearExercise();view.value='topics';});}
 async function showWriting(){if(view.value==='writing')return;await work(async()=>{[writing.value,writingHistory.value]=await Promise.all([request<{available:boolean;topics:WritingTopic[]}>('/writing'),request<WritingHistory>('/writing/history')]);clearExercise();view.value='writing';});}
 async function getWritingHistory(page:number){await work(async()=>{writingHistory.value=await request<WritingHistory>('/writing/history?page='+page);});}
@@ -70,7 +92,7 @@ async function pairWriting(a:string,b:string){let mock:PublicMock|undefined;awai
 async function showProgress(){await work(async()=>{stats.value=await request<Progress>('/progress');clearExercise();view.value='progress';});}
 async function start(skill?:string){await work(async()=>{
  queue.value=(await request<{items:QueueItem[]}>('/queue'+query(skill))).items;
- position.value=0;view.value='practice';await openCurrent();
+ searchPractice.value=false;position.value=0;view.value='practice';await openCurrent();
 });}
 async function openCurrent(){
  clearExercise();if(!current.value)return;
@@ -78,6 +100,15 @@ async function openCurrent(){
 }
 async function advance(hide=false){await work(async()=>{
  if(hide&&current.value)await request('/drills/'+encodeURIComponent(current.value.id)+'/hide',{});
+ if(searchPractice.value){
+  if(hide){
+   const page=searchPage.value?.page??1;
+   searchPage.value=undefined;
+   try{await loadSearch(page);}finally{if(signedIn.value){clearExercise();view.value='search';searchPractice.value=false;}}
+  }else{clearExercise();view.value='search';searchPractice.value=false;}
+  await nextTick();searchInput.value?.focus();
+  return;
+ }
  position.value++;await openCurrent();
 });}
 function select(i:number){
@@ -110,6 +141,7 @@ onMounted(async()=>{
   <div class="brand"><span class="mark" aria-hidden="true">é</span><span>Atelier de français<small>PRATIQUE PERSONNELLE</small></span></div>
   <nav v-if="signedIn" aria-label="Navigation principale">
    <button class="quiet" :disabled="busy" @click="home">Accueil</button>
+   <button class="quiet" :disabled="busy" @click="showSearch">Rechercher</button>
    <button class="quiet" :disabled="busy" @click="showWriting">Expression écrite</button>
    <button class="quiet" :disabled="busy" @click="showProgress">Progression</button>
    <button class="quiet logout" :disabled="busy" @click="signOut">Se déconnecter</button>
@@ -138,6 +170,31 @@ onMounted(async()=>{
    <label class="format">Type d’exercice<select v-model="format" :disabled="busy" @change="showTopics"><option value="">Tous les types</option><option v-for="(title,key) in formatLabels" :key="key" :value="key">{{ title }}</option></select></label>
    <p v-if="!topics.length" class="muted">Aucun thème disponible pour ce type d’exercice.</p>
    <div class="topics"><button v-for="topic in topics" :key="topic.skill" class="topic" :disabled="busy" @click="start(topic.skill)"><span>{{ topic.label }}</span><small>{{ topic.count }}</small></button></div>
+  </section>
+  <section v-else-if="view==='search'" class="panel">
+   <p class="eyebrow">PRATIQUE CIBLÉE</p><h1>Rechercher des exercices</h1>
+   <form role="search" class="stack drill-search-form" @submit.prevent="findDrills()">
+    <label>Mots-clés<input ref="searchInput" v-model="searchText" type="search" maxlength="120" placeholder="Ex. : passé composé" :readonly="busy" @input="searchPage=undefined"></label>
+    <button class="primary" :disabled="busy||!searchText.trim()">Rechercher</button>
+   </form>
+   <p v-if="busy" role="status">Chargement…</p>
+   <template v-if="searchPage">
+    <p role="status" class="muted">{{ searchPage.total===0?'Aucun exercice trouvé. Essaie d’autres mots-clés.':searchPage.total===1?'1 exercice trouvé':`${searchPage.total} exercices trouvés` }}</p>
+    <ul v-if="searchPage.items.length" class="drill-search-results">
+     <li v-for="result in searchPage.items" :key="result.id">
+      <button type="button" class="drill-search-result" :disabled="busy" @click="openSearchResult(result)">
+       <small>{{ formatLabels[result.type] }} · {{ result.label }}</small>
+       <span>{{ result.prompt }}</span>
+       <small v-for="(question,index) in result.questions" :key="index">{{ question }}</small>
+      </button>
+     </li>
+    </ul>
+    <nav v-if="searchPage.pages>1" class="actions" aria-label="Pages de résultats">
+     <button :disabled="busy||searchPage.page===1" @click="findDrills(searchPage.page-1)">Précédente</button>
+     <span>Page {{ searchPage.page }} / {{ searchPage.pages }}</span>
+     <button :disabled="busy||searchPage.page===searchPage.pages" @click="findDrills(searchPage.page+1)">Suivante</button>
+    </nav>
+   </template>
   </section>
   <section v-else-if="view==='practice'" class="panel">
    <template v-if="prompt && stage">
@@ -197,9 +254,9 @@ onMounted(async()=>{
     </template>
     <div v-if="stage.stage==='done'" class="actions">
      <button type="button" :class="{primary:reviewingQuestion}" :disabled="busy" @click="toggleQuestionReview">{{ reviewingQuestion?'Revoir la correction':'Retour à la question' }}</button>
-     <button v-if="!reviewingQuestion" type="button" class="primary" :disabled="busy" @click="advance()">{{ position+1<queue.length?'Exercice suivant':'Terminer' }}</button>
+     <button v-if="!reviewingQuestion" type="button" class="primary" :disabled="busy" @click="advance()">{{ searchPractice?'Retour aux résultats':position+1<queue.length?'Exercice suivant':'Terminer' }}</button>
     </div>
-    <div v-else class="foot-actions"><button class="quiet" :disabled="busy" @click="advance()">Passer</button><button class="quiet" :disabled="busy" @click="advance(true)">Masquer cet exercice</button></div>
+    <div v-else class="foot-actions"><button class="quiet" :disabled="busy" @click="advance()">{{ searchPractice?'Retour aux résultats':'Passer' }}</button><button class="quiet" :disabled="busy" @click="advance(true)">Masquer cet exercice</button></div>
    </template>
    <template v-else-if="current"><h1>Préparation de l’exercice</h1><button :disabled="busy" @click="work(openCurrent)">Réessayer</button></template>
    <template v-else><p class="eyebrow">SÉANCE</p><h1>{{ queue.length?'Séance terminée':'Aucun exercice disponible' }}</h1><p class="muted">{{ queue.length?'Retrouve les résultats dans ta progression.':'Essaie un thème ou reviens quand une révision sera prête.' }}</p><div class="actions"><button class="primary" :disabled="busy" @click="showProgress">Voir ma progression</button><button :disabled="busy" @click="home">Retour à l’accueil</button></div></template>

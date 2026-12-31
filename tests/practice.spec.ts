@@ -53,6 +53,55 @@ test('TEF reading renders the document, hides keys, then shows grounded results 
  }finally{await new Promise<void>(resolve=>server.close(()=>resolve()));await store.db.dropDatabase();await store.client.close();}
 });
 
+test('search finds a reading subquestion, opens the exact drill and restores results',async({page},info)=>{
+ const store=await openStore(uri,`french_practice_test_${randomUUID().slice(0,8)}`);
+ const server=createServer();
+ const errors:string[]=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ try{
+  const pack=parseFile(JSON.parse(readFileSync('content/starter-reading.fr.json','utf8')));
+  await store.importDrills(pack);
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  const origin=`http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  server.on('request',createApp(store,{origin,username:'learner',password:await passwordHash(password)}));
+  await page.goto(origin);
+  await page.getByLabel('Nom d’utilisateur').fill('learner');await page.getByLabel('Mot de passe').fill(password);
+  await page.getByRole('button',{name:'Se connecter'}).click();
+  await page.getByLabel('Type d’exercice').selectOption('conjugation');
+  await page.getByRole('navigation',{name:'Navigation principale'}).getByRole('button',{name:'Rechercher'}).click();
+  const keywords=page.getByRole('searchbox',{name:'Mots-clés'});
+  await expect(keywords).toBeFocused();
+  await expect(page.getByRole('search').getByRole('button',{name:'Rechercher'})).toBeDisabled();
+  await keywords.fill('motinexistant');await keywords.press('Enter');
+  await expect(page.getByRole('status')).toContainText('Aucun exercice trouvé');
+  await keywords.fill('RESIDENTS livreur');
+  const response=page.waitForResponse(r=>r.url().includes('/api/drills/search?')&&r.status()===200);
+  if(info.project.name.startsWith('Touch'))await page.getByRole('search').getByRole('button',{name:'Rechercher'}).tap();
+  else await keywords.press('Enter');
+  const payload=await (await response).json();
+  expect(payload.items).toEqual([{id:pack[0].id,label:'Documents de la vie quotidienne',type:'reading',prompt:'Avis aux résidents',questions:['Que doit faire un livreur qui arrive lundi à 10 h ?']}]);
+  expect(await store.attempts.countDocuments()).toBe(0);
+  const result=page.getByRole('button',{name:/Avis aux résidents.*Que doit faire un livreur/});
+  await expect(result).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  if(info.project.name.startsWith('Touch'))await result.tap();
+  else{await result.focus();await result.press('Enter');}
+  await expect(page.getByRole('heading',{name:'Compréhension écrite'})).toBeFocused();
+  await expect(page.getByText('Avis aux résidents',{exact:true})).toBeVisible();
+  await page.getByRole('radio',{name:/Attendre la réouverture/}).check();
+  await page.getByRole('button',{name:'Valider les réponses'}).click();
+  await expect(page.getByRole('status')).toContainText('1 / 1');
+  await page.getByRole('button',{name:'Retour aux résultats'}).click();
+  await expect(keywords).toHaveValue('RESIDENTS livreur');
+  await expect(result).toBeVisible();
+  expect(await store.attempts.countDocuments({drillId:pack[0].id,completedAt:{$exists:true}})).toBe(1);
+  await result.click();
+  await page.getByRole('button',{name:'Masquer cet exercice'}).click();
+  await expect(page.getByRole('status')).toContainText('Aucun exercice trouvé');
+  expect(errors).toEqual([]);
+ }finally{await new Promise<void>(resolve=>server.close(()=>resolve()));await store.db.dropDatabase();await store.client.close();}
+});
+
 test('grade, revise and reload writing, then pair scored versions without polluting drill progress',async({page})=>{
  const store=await openStore(uri,`french_practice_test_${randomUUID().slice(0,8)}`);
  const server=createServer();

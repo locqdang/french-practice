@@ -44,6 +44,29 @@ test('real Mongo: auth, queue, two stages, idempotence, revisions and restart',a
   assert.equal((await api('/api/login',{username:'learner',password:'wrong'})).status,401);
   const login=await api('/api/login',{username:'learner',password:pass}); assert.equal(login.status,200);
   const set=login.headers.get('set-cookie')!; assert.match(set,/HttpOnly/); assert.match(set,/SameSite=Strict/i); cookie=set.split(';')[0];
+  const search=(q:string)=>'/api/drills/search?'+new URLSearchParams({q});
+  assert.equal((await api(search('resto'),undefined,{signedOut:true})).status,401);
+  assert.equal((await api(search('x'.repeat(121)))).status,400);
+  assert.equal((await api(search('resto')+'&page=0')).status,400);
+  const found=await api(search("RESTO n'est arrive"));
+  assert.equal(found.status,200);
+  assert.equal(found.headers.get('cache-control'),'no-store');
+  assert.deepEqual(await found.json(),{items:[{id:seeds[0].id,label:'Prépositions et possessifs',type:'spot-and-correct',prompt:seeds[0].prompt,questions:[]}],total:1,page:1,pages:1});
+  for(const q of ['contient déjà','resto introuvable',' !! ']){
+   const result=await api(search(q)); assert.equal(result.status,200);
+   assert.equal((await result.json()).total,0);
+  }
+  const same=Array.from({length:22},(_,i)=>({...seeds[0],id:`search-fixture-${i}`,context:'Épreuve pagination'}));
+  await store.importDrills(same);
+  await api(`/api/drills/${same[0].id}/hide`,{});
+  const firstPage=await (await api(search('epreuve pagination'))).json();
+  const lastPage=await (await api(search('epreuve pagination')+'&page=2')).json();
+  assert.equal(firstPage.total,21); assert.equal(firstPage.items.length,20);
+  assert.equal(lastPage.pages,2); assert.equal(lastPage.items.length,1);
+  const ids=new Set([...firstPage.items,...lastPage.items].map(x=>x.id));
+  assert.equal(ids.size,21); assert(!ids.has(same[0].id));
+  assert.equal(await store.attempts.countDocuments(),0);
+  await store.drills.deleteMany({_id:{$in:same.map(d=>d.id)}});
   const topics=await (await api('/api/topics')).json() as {topics:Topic[]}; assert.equal(topics.topics.length,12);
   const queue=await (await api('/api/queue?skill=preposition-before-possessive')).json() as {items:QueueItem[]};
   assert.deepEqual(queue.items.map(x=>x.id),[seeds[0].id]);

@@ -8,6 +8,7 @@ import {privateHttpOrigin} from './network.ts';
 import {drillFormats,formatOf,label,choiceSelections,isChoiceDrill,needsSpot,publicListening,publicReading,progress,schedule,slug,tokensOf,transition} from './domain.ts';
 import type {Input, StoredAttempt} from './domain.ts';
 import type {Store} from './store.ts';
+import {searchDrills,searchTerms} from './search.ts';
 import {writingRoutes} from './writing-routes.ts';
 import type {WritingGrader} from './writing.ts';
 export type Config={origin:string;lanOrigin?:string;username:string;password:string;now?:()=>Date;writing?:WritingGrader};
@@ -78,6 +79,13 @@ export function createApp(store:Store,config:Config){
   if(!skill.success||!type.success){res.status(400).json({error:'Thème ou format invalide.'});return;}
   const [content,history]=await Promise.all([store.allContent(),store.history()]);
   res.json({items:schedule(content,history,skill.data,now(),type.data)});
+ });
+ app.get('/api/drills/search',async(req,res)=>{
+  const query=z.string().max(120).safeParse(req.query.q);
+  const page=z.string().regex(/^[1-9][0-9]{0,8}$/).optional().safeParse(req.query.page);
+  if(!query.success||!page.success){res.status(400).json({error:'Recherche invalide.'});return;}
+  const terms=searchTerms(query.data);
+  res.json(searchDrills(terms.length?await store.allContent():[],terms,Number(page.data??1)));
  });
  app.post('/api/attempts',async(req,res)=>{
   const data=z.object({drillId:slug}).strict().safeParse(req.body);
