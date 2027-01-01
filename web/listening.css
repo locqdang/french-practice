@@ -1,5 +1,9 @@
 .listening-player-bar{position:sticky;top:0;z-index:1;background:var(--paper);padding-block:.5rem;margin-block:.5rem}
 .listening-player{display:block;width:100%;max-width:600px;margin-inline:auto}
+.listening-transport{display:flex;justify-content:center;gap:.5rem}
+.listening-transport button{min-width:4.5rem;min-height:44px}
+.listening-timeline{display:flex;align-items:center;gap:.5rem;font-variant-numeric:tabular-nums}
+.listening-timeline input{flex:1;min-width:0}
 .listening-question{min-width:0;border:1px solid #c3ccd6;border-radius:.5rem;padding:1rem;margin:0}
 .listening-question legend{font-weight:700;padding:0 .35rem}
 .listening-stimulus{display:block;width:100%;max-width:560px;height:auto;margin:.5rem 0;border-radius:.45rem}

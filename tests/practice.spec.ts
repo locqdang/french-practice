@@ -278,7 +278,7 @@ test('sign in, choose topic, retry both steps, view progress and sign out',async
  }
 });
 
-test('listening plays authenticated media, accepts all choices, and reveals only after submit',async({page})=>{
+test('listening plays authenticated media, accepts all choices, and reveals only after submit',async({page,hasTouch})=>{
  const store=await openStore(uri,`french_practice_test_${randomUUID().slice(0,8)}`);
  const server=createServer();
  const errors:string[]=[];
@@ -310,30 +310,82 @@ test('listening plays authenticated media, accepts all choices, and reveals only
   await audio.evaluate(async(a:HTMLAudioElement)=>{a.pause();a.currentTime=0;await a.play();});
   await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeGreaterThan(0);
   await audio.evaluate((a:HTMLAudioElement)=>a.pause());
+  const rewind=page.getByRole('button',{name:'Reculer de 5 secondes'});
+  const forward=page.getByRole('button',{name:'Avancer de 5 secondes'});
+  const activate=(button:typeof rewind)=>hasTouch?button.tap():button.click();
+  const currentTime=()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime);
+  await audio.evaluate((a:HTMLAudioElement)=>{a.currentTime=0;});
+  await activate(forward);
+  await expect.poll(currentTime).toBeCloseTo(5,1);
+  await activate(rewind);
+  await expect.poll(currentTime).toBeCloseTo(0,1);
+  await activate(rewind);
+  await expect.poll(currentTime).toBe(0);
+  await activate(page.getByRole('button',{name:'Lire',exact:true}));
+  const pause=page.getByRole('button',{name:'Pause',exact:true});
+  await expect(pause).toBeVisible();
+  await activate(pause);
+  await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(true);
+  const duration=await audio.evaluate((a:HTMLAudioElement)=>{a.currentTime=a.duration-2;return a.duration;});
+  await activate(forward);
+  await expect.poll(currentTime).toBeCloseTo(duration,1);
+  await forward.blur();
   const options=page.locator('.listening-option');
   await expect(options).toHaveCount(4);
   await expect.poll(()=>page.locator('.listening-option img').evaluateAll(imgs=>imgs.every(img=>(img as HTMLImageElement).naturalWidth===420))).toBe(true);
   const viewport=page.viewportSize()!;
   // Keep enough scroll room to pass the player even on a tall phone viewport.
   if(viewport.height>720&&viewport.width<600) await page.setViewportSize({...viewport,height:460});
-  const centerOffset=()=>audio.evaluate(el=>{
+  const player=page.getByRole('group',{name:'Extrait à écouter'});
+  const centerOffset=()=>player.evaluate(el=>{
    const {left,width}=el.getBoundingClientRect();
    return Math.abs(left+width/2-document.documentElement.clientWidth/2);
   });
   expect(await centerOffset(),'audio starts centered').toBeLessThan(1);
-  const playerTop=await audio.evaluate(el=>el.getBoundingClientRect().top+window.scrollY);
+  const playerTop=await player.evaluate(el=>el.getBoundingClientRect().top+window.scrollY);
   for(const distance of [80,160]){
    await page.evaluate(y=>window.scrollTo(0,y),playerTop+distance);
    expect(await page.evaluate(()=>window.scrollY)).toBeGreaterThan(playerTop);
-   const pinned=await audio.evaluate(el=>{
+   const pinned=await player.evaluate(el=>{
     const {left,top,width,height}=el.getBoundingClientRect();
-    return top>=0&&top<=16&&document.elementFromPoint(left+width/2,top+height/2)===el;
+    return top>=0&&top<=16&&el.contains(document.elementFromPoint(left+width/2,top+height/2));
    });
    expect(pinned,'audio controls stay usable at the top while scrolling').toBe(true);
    expect(await centerOffset(),'audio stays centered while scrolling').toBeLessThan(1);
   }
+  const scrollY=await page.evaluate(()=>window.scrollY);
+  await page.keyboard.press('Space');
+  await expect.poll(()=>audio.evaluate(el=>!(el as HTMLAudioElement).paused)).toBe(true);
+  await page.keyboard.press('Space');
+  await expect.poll(()=>audio.evaluate(el=>(el as HTMLAudioElement).paused)).toBe(true);
+  expect(await page.evaluate(()=>window.scrollY)).toBe(scrollY);
+  await audio.evaluate((el:HTMLAudioElement)=>{el.currentTime=8;});
+  const audioTime=()=>audio.evaluate((el:HTMLAudioElement)=>el.currentTime);
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(audioTime).toBeCloseTo(3,1);
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(audioTime).toBeCloseTo(8,1);
+  await page.keyboard.press('Shift+ArrowRight');
+  expect(await audioTime()).toBeCloseTo(8,1);
+  await audio.evaluate((el:HTMLAudioElement)=>{el.currentTime=el.duration-2;});
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(audioTime).toBeCloseTo(duration,1);
+  await audio.evaluate((el:HTMLAudioElement)=>{el.currentTime=3;});
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(audioTime).toBe(0);
   await page.evaluate(()=>window.scrollTo(0,0));
   await expect(page.getByText('Transcription',{exact:true})).toHaveCount(0);
+  const answer=options.nth(2).locator('input');
+  await answer.focus();
+  await page.keyboard.press('Space');
+  await expect(answer).toBeChecked();
+  expect(await audio.evaluate((el:HTMLAudioElement)=>el.paused)).toBe(true);
+  await audio.evaluate((el:HTMLAudioElement)=>{el.currentTime=8;});
+  await page.keyboard.press('ArrowLeft');
+  await expect(options.nth(1).locator('input')).toBeChecked();
+  await page.keyboard.press('ArrowRight');
+  await expect(answer).toBeChecked();
+  expect(await audioTime()).toBeCloseTo(8,1);
   await options.nth(2).click();
   await page.getByRole('button',{name:'Valider les réponses'}).click();
   await expect(page.getByRole('status')).toHaveText('1 / 1 bonnes réponses');
@@ -345,7 +397,7 @@ test('listening plays authenticated media, accepts all choices, and reveals only
   await expect(options.nth(2).locator('input')).toBeChecked();
   await expect(options.nth(2).locator('input')).toBeDisabled();
   await expect(options.nth(2).locator('img')).toBeVisible();
-  await expect(audio).toBeVisible();
+  await expect(player).toBeVisible();
   await expect(page.getByRole('button',{name:'Valider les réponses'})).toHaveCount(0);
   await expect(page.getByText('Transcription',{exact:true})).toHaveCount(0);
   await page.getByRole('button',{name:'Revoir la correction'}).click();

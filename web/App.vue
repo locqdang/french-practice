@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, nextTick, onMounted, ref} from 'vue';
+import {computed, nextTick, onMounted, onUnmounted, ref} from 'vue';
 import {requestId} from './request-id.ts';
 import Writing from './Writing.vue';
 import type {WritingSubmission,WritingTopic} from '../src/writing.ts';
@@ -27,6 +27,48 @@ const reviewingQuestion=ref(false), exerciseHeading=ref<HTMLHeadingElement>();
 const questions=computed(()=>prompt.value?.reading?.questions??prompt.value?.listening?.questions??[]);
 const ready=computed(()=>questions.value.length>0&&questions.value.every((_,i)=>Number.isInteger(chosen.value[i])));
 const mediaError=ref(false);
+const audioPlayer=ref<HTMLAudioElement|null>(null);
+const skipSeconds=5;
+const audioTime=ref(0), audioDuration=ref(0), audioPlaying=ref(false);
+function syncAudio(event:Event){
+ const audio=event.currentTarget as HTMLAudioElement;
+ audioTime.value=audio.currentTime;
+ audioDuration.value=Number.isFinite(audio.duration)?audio.duration:0;
+ audioPlaying.value=!audio.paused&&!audio.ended;
+}
+function formatAudioTime(seconds:number){
+ const whole=Math.floor(seconds);
+ return `${Math.floor(whole/60)}:${String(whole%60).padStart(2,'0')}`;
+}
+function toggleAudio(){
+ const audio=audioPlayer.value;
+ if(!audio||audio.error)return;
+ if(audio.paused||audio.ended)void audio.play().catch(()=>{});
+ else audio.pause();
+}
+function seekAudio(time:number){
+ const audio=audioPlayer.value;
+ if(!audio||!Number.isFinite(audio.duration))return;
+ audio.currentTime=Math.max(0,Math.min(audio.duration,time));
+ audioTime.value=audio.currentTime;
+}
+function skipAudio(offset:number){
+ if(audioPlayer.value)seekAudio(audioPlayer.value.currentTime+offset);
+}
+function handlePlaybackKey(event:KeyboardEvent){
+ const audio=audioPlayer.value;
+ if(!audio||audio.error||event.defaultPrevented||event.isComposing||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+ const target=event.target;
+ if(target instanceof Element&&target!==audio&&target.closest('input,textarea,select,button,a[href],summary,[contenteditable]'))return;
+ if(event.key===' '){
+  event.preventDefault();
+  if(event.repeat)return;
+  toggleAudio();
+ }else if((event.key==='ArrowLeft'||event.key==='ArrowRight')&&Number.isFinite(audio.duration)){
+  event.preventDefault();
+  skipAudio(event.key==='ArrowLeft'?-skipSeconds:skipSeconds);
+ }
+}
 const answerEl=ref<HTMLInputElement>();
 const pending=ref<{requestId:string;version:number;start?:number;end?:number;answer?:string}>();
 const current=computed(()=>queue.value[position.value]);
@@ -131,9 +173,11 @@ async function submit(input?:Span|{answer:string}){
  });
 }
 onMounted(async()=>{
+ window.addEventListener('keydown',handlePlaybackKey);
  await work(async()=>{signedIn.value=(await request<{authenticated:boolean}>('/session')).authenticated;});
  view.value=signedIn.value?'home':'login';
 });
+onUnmounted(()=>window.removeEventListener('keydown',handlePlaybackKey));
 </script>
 
 <template>
@@ -204,7 +248,19 @@ onMounted(async()=>{
      <p>{{ prompt.prompt }}</p>
      <blockquote v-if="prompt.reading" class="reading-document" aria-label="Document à lire">{{ prompt.reading.document }}</blockquote>
      <div v-else-if="prompt.listening&&!mediaError" class="listening-player-bar">
-      <audio class="listening-player" :src="prompt.listening.audio" controls preload="metadata" aria-label="Extrait à écouter" @error="mediaError=true"></audio>
+      <audio ref="audioPlayer" :src="prompt.listening.audio" preload="metadata" @loadedmetadata="syncAudio" @durationchange="syncAudio" @emptied="syncAudio" @timeupdate="syncAudio" @play="syncAudio" @pause="syncAudio" @ended="syncAudio" @error="syncAudio($event);mediaError=true"></audio>
+      <div class="listening-player" role="group" aria-label="Extrait à écouter" aria-keyshortcuts="Space ArrowLeft ArrowRight">
+       <div class="listening-transport">
+        <button type="button" :disabled="!audioDuration" :aria-label="`Reculer de ${skipSeconds} secondes`" @click="skipAudio(-skipSeconds)">−{{ skipSeconds }} s</button>
+        <button type="button" class="primary" :aria-label="audioPlaying?'Pause':'Lire'" @click="toggleAudio">{{ audioPlaying?'Pause':'Lire' }}</button>
+        <button type="button" :disabled="!audioDuration" :aria-label="`Avancer de ${skipSeconds} secondes`" @click="skipAudio(skipSeconds)">+{{ skipSeconds }} s</button>
+       </div>
+       <div class="listening-timeline">
+        <span aria-hidden="true">{{ formatAudioTime(audioTime) }}</span>
+        <input type="range" aria-label="Position de lecture" :aria-valuetext="`${formatAudioTime(audioTime)} / ${formatAudioTime(audioDuration)}`" min="0" :max="audioDuration" step="any" :value="audioTime" :disabled="!audioDuration" @input="seekAudio(($event.target as HTMLInputElement).valueAsNumber)">
+        <span aria-hidden="true">{{ formatAudioTime(audioDuration) }}</span>
+       </div>
+      </div>
      </div>
      <p v-else-if="prompt.listening" role="alert">Impossible de charger l’extrait. Tu peux <button type="button" @click="mediaError=false">réessayer</button>.</p>
      <form v-if="stage.stage==='fix'||reviewingQuestion" class="stack" @submit.prevent="stage.stage==='fix'&&submit({answer:chosen.join(',')})">
